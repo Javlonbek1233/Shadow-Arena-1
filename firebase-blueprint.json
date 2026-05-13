@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account data and stats",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "rank": { "type": "string" },
+        "inventory": { "type": "array" }
+      },
+      "required": ["userId", "displayName"]
+    },
+    "Match": {
+      "title": "Match History",
+      "description": "Historical data for completed matches",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "players": { "type": "array" },
+        "winnerId": { "type": "string" },
+        "duration": { "type": "integer" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "players", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profiles"
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Match records"
+    }
+  }
+}
